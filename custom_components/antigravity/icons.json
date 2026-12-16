@@ -1,0 +1,37 @@
+{
+  "entity": {
+    "ai_task": {
+      "antigravity_task_agent": {
+        "default": "mdi:robot-excited-outline"
+      }
+    },
+    "conversation": {
+      "antigravity_assistant": {
+        "default": "mdi:assistant"
+      }
+    }
+  },
+  "services": {
+    "install_plugin": {
+      "service": "mdi:package-variant-closed-plus"
+    },
+    "list_plugins": {
+      "service": "mdi:format-list-bulleted"
+    },
+    "configure_mcp_server": {
+      "service": "mdi:server-network"
+    },
+    "list_mcp_servers": {
+      "service": "mdi:server-network-outline"
+    },
+    "respond_approval": {
+      "service": "mdi:shield-check-outline"
+    },
+    "list_pending_approvals": {
+      "service": "mdi:bell-badge-outline"
+    },
+    "restart_acp": {
+      "service": "mdi:restart"
+    }
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Set up Antigravity Agent",
+        "description": "Configure the Antigravity CLI binary and profile isolation. Isolated storage prevents inheriting host MCP servers by default.",
+        "data": {
+          "binary_path": "Binary Path",
+          "isolate_home": "Isolate Storage & MCP Profile",
+          "api_key": "Gemini API Key (Optional)",
+          "sign_in_with_google": "Sign in with Google (OAuth) after setup"
+        }
+      },
+      "oauth": {
+        "title": "Sign in with Google (Antigravity OAuth)",
+        "description": "1. [Open the Google sign-in page]({auth_url}) in your browser.\n2. Complete sign-in and copy the authorization code or full callback URL you land on.\n3. Paste it below and submit.",
+        "data": {
+          "oauth_code": "Authorization Code or Callback URL"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-authenticate Antigravity",
+        "description": "Your Antigravity OAuth credentials need to be refreshed. Continue to sign in with Google."
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to verify or execute Antigravity CLI binary.",
+      "auth_required": "Authentication required. Configure a Gemini API key or authenticate the active profile.",
+      "oauth_login_failed": "Google OAuth login failed. Verify the authorization code or callback URL and try again."
+    },
+    "abort": {
+      "already_configured": "This device/integration is already configured.",
+      "oauth_start_failed": "Could not start `agy acp --login`. Check that the Antigravity binary is executable."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Antigravity Agent Configuration",
+        "menu_options": {
+          "settings": "ACP & Voice Settings",
+          "oauth": "Sign in with Google (OAuth)",
+          "mcp_add": "Add / Update MCP Server",
+          "mcp_remove": "Remove MCP Server"
+        }
+      },
+      "mcp_add": {
+        "title": "Add or Update MCP Server",
+        "description": "Register an HTTP or stdio MCP server in the active Antigravity profile. The integration will reload automatically.",
+        "data": {
+          "name": "Server Name",
+          "type": "Transport Type",
+          "command": "HTTP URL or Executable Command",
+          "bearer_token": "Bearer Token (Optional, for HTTP)",
+          "args": "Command Arguments (Optional, for stdio)",
+          "headers": "Extra HTTP Headers (Optional, one 'Key: Value' per line)",
+          "env": "Environment Variables (Optional, one 'KEY=value' per line)"
+        }
+      },
+      "mcp_remove": {
+        "title": "Remove MCP Server",
+        "description": "Select a configured MCP server to remove from the active Antigravity profile.",
+        "data": {
+          "name": "MCP Server"
+        }
+      },
+      "oauth": {
+        "title": "Sign in with Google (Antigravity OAuth)",
+        "description": "1. [Open the Google sign-in page]({auth_url}) in your browser.\n2. Complete sign-in and copy the authorization code or full callback URL you land on.\n3. Paste it below and submit.",
+        "data": {
+          "oauth_code": "Authorization Code or Callback URL"
+        }
+      },
+      "settings": {
+        "title": "Antigravity ACP & Voice Settings",
+        "description": "Configure interactive notification approvals, Assist/Wyoming LLM APIs, and isolated ACP runtime behavior.",
+        "data": {
+          "permission_mode": "Tool Permission Mode",
+          "notify_targets": "Approval Notification Targets",
+          "approval_timeout": "Approval Timeout",
+          "persistent_notifications": "Create Persistent Notifications",
+          "llm_hass_api": "Home Assistant LLM APIs (Voice / Tasks)",
+          "system_prompt": "Voice / Assist System Instructions",
+          "model": "Model (Leave blank for default)",
+          "effort": "Reasoning Effort",
+          "timeout": "Prompt / Task Timeout",
+          "sandbox": "Sandbox Mode",
+          "isolate_home": "Isolate Storage & MCP Profile",
+          "working_dir": "Workspace Directory (Optional)",
+          "api_key": "Gemini API Key (Leave blank to keep existing)",
+          "clear_api_key": "Clear Stored Gemini API Key"
+        }
+      }
+    },
+    "error": {
+      "oauth_login_failed": "Google OAuth login failed. Verify the authorization code or callback URL and try again.",
+      "invalid_mcp_name": "Invalid server name. Use letters, digits, dots, underscores, or hyphens.",
+      "invalid_mcp_command": "Command or URL must not be empty or start with '-'.",
+      "invalid_mcp_args": "Could not parse command arguments (check quotes).",
+      "mcp_config_failed": "Antigravity CLI failed to update MCP configuration. Check Home Assistant logs for details."
+    },
+    "abort": {
+      "oauth_start_failed": "Could not start `agy acp --login`. Check that the Antigravity binary is executable.",
+      "no_mcp_servers": "No MCP servers are currently configured in the active Antigravity profile."
+    }
+  },
+  "selector": {
+    "permission_mode": {
+      "options": {
+        "notify": "Interactive HA Notifications",
+        "auto_approve": "Auto-Approve All Tools",
+        "deny_all": "Deny All Tool Approvals"
+      }
+    }
+  },
+  "entity": {
+    "ai_task": {
+      "antigravity_task_agent": {
+        "name": "Antigravity Task Agent"
+      }
+    },
+    "conversation": {
+      "antigravity_assistant": {
+        "name": "Antigravity Assistant"
+      }
+    }
+  },
+  "services": {
+    "install_plugin": {
+      "name": "Install Plugin / Skill",
+      "description": "Installs an Antigravity plugin or skill into the active agent profile."
+    },
+    "list_plugins": {
+      "name": "List Installed Plugins",
+      "description": "Returns a list of all currently installed Antigravity plugins."
+    },
+    "configure_mcp_server": {
+      "name": "Configure MCP Server",
+      "description": "Registers or updates an MCP server in the active Antigravity profile."
+    },
+    "list_mcp_servers": {
+      "name": "List MCP Servers",
+      "description": "Returns a list of all configured MCP servers in the active profile."
+    },
+    "respond_approval": {
+      "name": "Respond to Approval Request",
+      "description": "Approves, rejects, or cancels a pending Antigravity ACP tool-permission request."
+    },
+    "list_pending_approvals": {
+      "name": "List Pending Approvals",
+      "description": "Returns all active Antigravity ACP tool-permission requests awaiting user action."
+    },
+    "restart_acp": {
+      "name": "Restart ACP Server",
+      "description": "Cleanly restarts the persistent agy acp --stdio subprocess."
+    }
+  }
+}

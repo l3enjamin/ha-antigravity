@@ -1,0 +1,116 @@
+install_plugin:
+  name: Install Plugin / Skill
+  description: Installs an Antigravity plugin or skill into the active agent profile.
+  fields:
+    name:
+      name: Plugin / Skill Identifier
+      description: The name or repository identifier for the plugin.
+      required: true
+      example: "github:user/custom-skill"
+      selector:
+        text:
+
+list_plugins:
+  name: List Installed Plugins
+  description: Returns a list of all currently installed Antigravity plugins.
+  response:
+    optional: false
+
+configure_mcp_server:
+  name: Configure MCP Server
+  description: Registers or updates an MCP server in the active Antigravity profile and reloads the integration.
+  fields:
+    name:
+      name: Server Name
+      description: Unique identifier for the MCP server.
+      required: true
+      example: "music_assistant"
+      selector:
+        text:
+    type:
+      name: Transport Type
+      description: Server transport ('http' or 'stdio'). Auto-detected for http(s):// URLs if omitted.
+      required: false
+      example: "http"
+      selector:
+        select:
+          options:
+            - "http"
+            - "stdio"
+    command:
+      name: Executable Command or HTTP URL
+      description: The binary/command for stdio servers, or the URL for HTTP servers.
+      required: true
+      example: "http://localhost:8095/mcp/v1"
+      selector:
+        text:
+    args:
+      name: Arguments
+      description: Optional list of command arguments (for stdio servers).
+      required: false
+      example: ["-y", "@modelcontextprotocol/server-github"]
+      selector:
+        object:
+    headers:
+      name: HTTP Headers
+      description: "Optional HTTP headers as a key-value map or list of 'Key: Value' strings (for HTTP servers)."
+      required: false
+      example:
+        Authorization: "Bearer YOUR_TOKEN"
+      selector:
+        object:
+    env:
+      name: Environment Variables
+      description: "Optional environment variables as a key-value map or list of 'KEY=value' strings (for stdio servers)."
+      required: false
+      selector:
+        object:
+
+list_mcp_servers:
+  name: List MCP Servers
+  description: Returns a list of all configured MCP servers in the active profile.
+  response:
+    optional: false
+
+respond_approval:
+  name: Respond to Approval Request
+  description: Approves, rejects, or cancels a pending Antigravity ACP tool-permission request.
+  fields:
+    approval_id:
+      name: Approval ID
+      description: The 8-character identifier of the pending approval request.
+      required: true
+      example: "a1b2c3d4"
+      selector:
+        text:
+    option_id:
+      name: Option ID
+      description: Selected ACP permission optionId (e.g. allow_once, allow_always, reject_once).
+      required: false
+      example: "allow_once"
+      selector:
+        text:
+    cancel:
+      name: Cancel Request
+      description: Cancel/deny the permission request instead of selecting an option.
+      required: false
+      default: false
+      selector:
+        boolean:
+
+list_pending_approvals:
+  name: List Pending Approvals
+  description: Returns all active Antigravity ACP tool-permission requests awaiting user action.
+  response:
+    optional: false
+
+restart_acp:
+  name: Restart ACP Server
+  description: Cleanly restarts the persistent `agy acp --stdio` background subprocess.
+  fields:
+    entry_id:
+      name: Config Entry ID
+      description: Optional config entry ID to restart (restarts all entries if omitted).
+      required: false
+      selector:
+        text:
